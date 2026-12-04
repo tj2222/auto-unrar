@@ -1,0 +1,15 @@
+services:
+  auto-unrar:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - ${DATA_DIR:-./data}:/data
+      # - ${EXTRACT_DIR:-./extracted}:/extract_to  # Optional: Specify a directory for extracted files
+    environment:
+      - SOURCE_DIRECTORY=${SOURCE_DIRECTORY:-/data}
+      - SLEEP_TIME=${SLEEP_TIME:-3600} # Default: Scan every hour
+      - OVERWRITE_FILES=${OVERWRITE_FILES:-false} # Set to true to overwrite existing files during extraction
+      - DO_NOT_USE_MARKERS=${DO_NOT_USE_MARKERS:-false} # Set to true to ignore markers and extract all archives
+      - EXTRACT_TO_DIRECTORY=${EXTRACT_TO_DIRECTORY:-} # Optional: Directory to extract files into
+      - DELETE_ARCHIVES_AFTER_EXTRACTION=${DELETE_ARCHIVES_AFTER_EXTRACTION:-} # Set to true to delete archive files post-extraction
+      - DELETE_RAR_AFTER_EXTRACTION=${DELETE_RAR_AFTER_EXTRACTION:-} # Legacy alias for DELETE_ARCHIVES_AFTER_EXTRACTION
