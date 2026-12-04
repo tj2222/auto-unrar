@@ -1,0 +1,8 @@
+.git
+.gitignore
+README.md
+LICENSE
+auto_unrar.png
+docker-compose.yml
+data/
+extracted/
